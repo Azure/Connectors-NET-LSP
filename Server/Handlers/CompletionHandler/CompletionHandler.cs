@@ -1858,9 +1858,12 @@ internal class CompletionHandler(SdkIndex? sdkIndex, BufferManager bufferManager
                 cancellationToken);
 
             List<HoverHandlerTypes.FormItem>? forms = dynamicResponse?.Response?.Body;
-            return forms == null || forms.Count == 0
-                ? (IEnumerable<DynamicValueItem>?)null
-                : forms.Select(form => new DynamicValueItem(
+            if (forms == null || forms.Count == 0)
+            {
+                return null;
+            }
+
+            return forms.Select(form => new DynamicValueItem(
                 $"\"{form.Id}\"",
                 form.Title ?? "Untitled Form"));
         }

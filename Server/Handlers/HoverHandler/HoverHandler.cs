@@ -2532,10 +2532,9 @@ internal class HoverHandler(SdkIndex? sdkIndex, BufferManager bufferManager, Con
         }
 
         // Direct Func<T> (not wrapped in Expression)
-        return nts.Name == "Func" &&
+        var isFunc = nts.Name == "Func" &&
             nts.ContainingNamespace?.ToDisplayString() == "System" &&
-            nts.TypeArguments.Length >= 1
-            ? nts.TypeArguments.Last()
-            : type;
+            nts.TypeArguments.Length >= 1;
+        return isFunc ? nts.TypeArguments.Last() : type;
     }
 }
